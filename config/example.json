@@ -1,0 +1,11 @@
+{
+  "guards": ["approval", "dry-run"],
+  "tools": [
+    {"name": "shell", "destructive": true, "call_sites": [
+      {"file": "agent/tools.py", "line": 42, "code": "shell.rm_rf(path)",
+       "guard": "approval", "confirm": true, "timeout": 5},
+      {"file": "agent/cleanup.py", "line": 88, "destructive": true,
+       "guard": "", "confirm": false, "timeout": false, "code": "shell.rm_rf(tmp)"}
+    ]}
+  ]
+}
