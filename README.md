@@ -6,10 +6,30 @@ agent tool kill-switch coverage proof。零依赖 Python 3.10+；text/json 双�
 
 ```bash
 cd killmap
-python -m pip install -e .
+python -m pip install "killmap @ git+https://github.com/xuange-hu/killmap@v1"
 python -m killmap --manifest config/example.json
 python -m killmap --manifest config/example.json --format json
 python -m killmap --manifest config/example.json --fail-on critical
+```
+
+第一条命令输出：
+
+```text
+killmap report
+  calls       : 2
+  destructive : 2
+  guarded     : 1
+  coverage    : 50.00%
+  findings    : 4
+  [critical] KM001 agent/cleanup.py:88 destructive call without guard
+             evidence: tool=shell guard=none | shell.rm_rf(tmp)
+  [high    ] KM002 agent/cleanup.py:88 destructive call without confirmation
+             evidence: tool=shell | shell.rm_rf(tmp)
+  [medium  ] KM003 agent/cleanup.py:88 destructive call without timeout
+             evidence: tool=shell | shell.rm_rf(tmp)
+  [medium  ] KM004 guards:0 dead guard declaration
+             evidence: guard=dry-run never referenced
+  note: coverage is per call site, not per tool; one unguarded rm -rf still breaks the chain
 ```
 
 ## 设计要点
